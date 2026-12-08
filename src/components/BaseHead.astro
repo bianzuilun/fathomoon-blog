@@ -108,6 +108,8 @@ const allJsonLd = [...defaultJsonLd, ...extra];
 <meta name="generator" content={Astro.generator} />
 {/* 告诉浏览器本站点同时支持明暗两套配色，避免系统强制深色覆盖自定义主题 */}
 <meta name="color-scheme" content="light dark" />
+{/* 站点已有完整暗色主题，请 Dark Reader 等扩展不要再二次反色 */}
+<meta name="darkreader-lock" content="" />
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
