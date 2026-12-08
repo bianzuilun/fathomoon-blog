@@ -1,0 +1,346 @@
+@import './tokens.css';
+
+/* ==========================================================================
+   基础重置与全局样式
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.4;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--vp-nav-height) + 24px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--vp-font-family-base);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: color 0.25s, background-color 0.25s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--vp-c-text-1);
+}
+
+a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+a:hover {
+  color: var(--vp-c-brand-2);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--vp-font-family-mono);
+}
+
+/* 容器 */
+.container {
+  width: 100%;
+  max-width: var(--vp-layout-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 视觉隐藏但对读屏软件可见 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 跳过导航链接 */
+.VPSkipLink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-size: 14px;
+  transform: translateY(-150%);
+  transition: transform 0.2s;
+}
+
+.VPSkipLink:focus {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   按钮 —— 复刻官网 VPButton
+   ========================================================================== */
+
+.VPButton {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  padding: 0 20px;
+  line-height: 38px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.VPButton.medium {
+  border-radius: 24px;
+  padding: 0 24px;
+  line-height: 46px;
+  font-size: 16px;
+}
+
+.VPButton.brand {
+  background-color: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+}
+
+.VPButton.brand:hover {
+  background-color: var(--vp-c-brand-2);
+  color: var(--vp-c-white);
+}
+
+.VPButton.alt {
+  border-color: var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+
+.VPButton.alt:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+/* ==========================================================================
+   卡片 —— 复刻官网 contact-sheet 的水色渐变风格
+   ========================================================================== */
+
+.card {
+  border: 1px solid rgba(94, 179, 212, 0.28);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(232, 246, 251, 0.8));
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.dark .card {
+  background: linear-gradient(160deg, rgba(32, 32, 36, 0.94), rgba(20, 34, 43, 0.8));
+  border-color: rgba(94, 179, 212, 0.2);
+}
+
+a.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-3);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ==========================================================================
+   正文排版（.vp-doc）—— 对应官网的 Markdown 内容区
+   ========================================================================== */
+
+.vp-doc {
+  max-width: var(--vp-content-max-width);
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+}
+
+.vp-doc h1 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: 0.01em;
+}
+
+.vp-doc h2 {
+  margin: 48px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc h3 {
+  margin: 32px 0 12px;
+  font-size: 20px;
+}
+
+.vp-doc h4 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+
+.vp-doc p {
+  margin: 16px 0;
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  margin: 16px 0;
+  padding-left: 24px;
+}
+
+.vp-doc li {
+  margin: 6px 0;
+}
+
+.vp-doc li > ul,
+.vp-doc li > ol {
+  margin: 6px 0;
+}
+
+.vp-doc blockquote {
+  margin: 20px 0;
+  padding: 12px 20px;
+  border-left: 4px solid var(--vp-c-brand-3);
+  background: var(--water-mist);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--vp-c-text-2);
+}
+
+.dark .vp-doc blockquote {
+  background: var(--vp-c-bg-alt);
+}
+
+.vp-doc blockquote p:first-child {
+  margin-top: 0;
+}
+
+.vp-doc blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc hr {
+  margin: 32px 0;
+  border: 0;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  text-align: left;
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-alt);
+  font-weight: 600;
+}
+
+/* 行内代码 */
+.vp-doc :not(pre) > code {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--vp-c-gray-soft);
+  font-size: var(--vp-code-font-size);
+  color: var(--vp-c-brand-1);
+}
+
+/* 代码块 */
+.vp-doc pre {
+  margin: 20px 0;
+  padding: 20px;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--vp-c-bg-alt) !important;
+  font-size: 14px;
+  line-height: var(--vp-code-line-height);
+}
+
+.vp-doc pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Shiki 暗色模式切换 */
+.dark .vp-doc .astro-code,
+.dark .vp-doc .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* 图片 */
+.vp-doc img {
+  border-radius: var(--radius-md);
+}
+
+/* 标题锚点 */
+.vp-doc .heading-anchor {
+  opacity: 0;
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.vp-doc h2:hover .heading-anchor,
+.vp-doc h3:hover .heading-anchor,
+.vp-doc h4:hover .heading-anchor {
+  opacity: 1;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .vp-doc {
+    padding: 24px 20px 56px;
+  }
+
+  .vp-doc h2 {
+    margin-top: 36px;
+    font-size: 21px;
+  }
+
+  .vp-doc h3 {
+    font-size: 18px;
+  }
+}

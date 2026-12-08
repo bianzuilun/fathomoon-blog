@@ -1,0 +1,20 @@
+---
+/** 英文文章详情页。 */
+import { render } from 'astro:content';
+import PostLayout from '../../../layouts/PostLayout.astro';
+import { postSlug } from '../../../i18n';
+import { getPosts } from '../../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  return posts.map((post, i) => ({
+    params: { slug: postSlug(post) },
+    props: { post, prev: posts[i - 1], next: posts[i + 1] },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<PostLayout post={post} Content={Content} headings={headings} prev={prev} next={next} />

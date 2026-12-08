@@ -1,0 +1,25 @@
+---
+/** 文章详情页（中文）。 */
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { postLocale, postSlug } from '../../i18n';
+import { getPosts } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('zh');
+  return posts.map((post, i) => ({
+    params: { slug: postSlug(post) },
+    props: {
+      post,
+      // 列表按“置顶优先 + 日期倒序”，prev/next 按这个顺序的相邻项
+      prev: posts[i - 1],
+      next: posts[i + 1],
+    },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<PostLayout post={post} Content={Content} headings={headings} prev={prev} next={next} />

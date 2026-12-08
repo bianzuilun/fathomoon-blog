@@ -1,0 +1,92 @@
+---
+/** 英文文章列表。 */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import TagList from '../../../components/TagList.astro';
+import { t } from '../../../i18n';
+import { getPosts, getTags } from '../../../utils/posts';
+
+const locale = 'en' as const;
+const ui = t(locale);
+const posts = await getPosts(locale);
+const tags = await getTags(locale);
+---
+
+<BaseLayout title={ui.allPosts} description="All posts from the Fathomoon blog.">
+  <div class="list-page container">
+    <header class="page-head">
+      <h1>{ui.allPosts}</h1>
+      <p class="count">{posts.length} posts</p>
+    </header>
+
+    {tags.length > 0 && (
+      <section class="tag-section">
+        <TagList tags={tags} locale={locale} />
+      </section>
+    )}
+
+    {posts.length > 0 ? (
+      <div class="grid">
+        {posts.map((post) => (
+          <PostCard post={post} locale={locale} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">{ui.noPosts}</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .list-page {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(28px, 4vw, 34px);
+    letter-spacing: 0.02em;
+  }
+
+  .count {
+    margin: 0;
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+  }
+
+  .tag-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .empty {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--vp-c-text-3);
+  }
+
+  @media (max-width: 768px) {
+    .list-page {
+      padding: 32px 20px 56px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

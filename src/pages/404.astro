@@ -1,0 +1,56 @@
+---
+/** 404 页。 */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localeFromUrl } from '../i18n';
+
+const locale = localeFromUrl(Astro.url);
+const isZh = locale === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="404"
+  description={isZh ? '页面不存在。' : 'Page not found.'}
+  noindex={true}
+>
+  <div class="not-found">
+    <p class="code">404</p>
+    <h1>{isZh ? '页面不存在' : 'Page not found'}</h1>
+    <p class="hint">
+      {isZh ? '你要找的内容可能已经移动或删除。' : 'The page you are looking for may have moved or been removed.'}
+    </p>
+    <a class="VPButton medium brand" href={base + (isZh ? '/' : '/en/')}>
+      {isZh ? '回到博客首页' : 'Back to blog home'}
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 96px 24px 120px;
+    text-align: center;
+  }
+
+  .code {
+    margin: 0;
+    font-family: var(--vp-font-family-serif);
+    font-size: clamp(64px, 12vw, 112px);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--vp-c-brand-3);
+    opacity: 0.6;
+  }
+
+  .not-found h1 {
+    margin: 16px 0 12px;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+  }
+
+  .hint {
+    margin: 0 0 32px;
+    color: var(--vp-c-text-2);
+  }
+</style>

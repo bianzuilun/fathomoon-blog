@@ -1,0 +1,162 @@
+---
+/** 首页：Hero（复刻官网 VPHero）+ 置顶文章 + 最新文章。 */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../consts';
+import { localeFromUrl, localePath, t } from '../i18n';
+import { getPosts } from '../utils/posts';
+
+const locale = localeFromUrl(Astro.url);
+const ui = t(locale);
+const isZh = locale === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const posts = await getPosts(locale);
+const latest = posts.slice(0, 6);
+const postsHref = base + localePath(locale, '/posts/').replace(/\/+/g, '/');
+
+const siteName = isZh ? SITE.title : SITE.titleEn;
+const desc = isZh ? SITE.description : SITE.descriptionEn;
+---
+
+<BaseLayout title={siteName} description={desc}>
+  <div class="VPHome">
+    <div class="VPHero VPHomeHero">
+      <div class="container">
+        <div class="main">
+          <h1 class="heading">
+            <span class="name clip">{isZh ? '渊水知月' : 'Fathomoon'}</span>
+          </h1>
+          <p class="tagline">
+            {isZh
+              ? 'AI 应用开发与软件工程的实践记录'
+              : 'Notes on AI application development and software engineering'}
+          </p>
+          <div class="actions">
+            <div class="action">
+              <a class="VPButton medium brand" href={postsHref}>{ui.allPosts}</a>
+            </div>
+            <div class="action">
+              <a class="VPButton medium alt" href={SITE.mainSite} rel="noopener">
+                {isZh ? '回到官网' : 'Official site'}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-posts container">
+      <div class="section-head">
+        <h2>{ui.allPosts}</h2>
+        <a class="more" href={postsHref}>
+          {isZh ? '查看全部 →' : 'View all →'}
+        </a>
+      </div>
+
+      {latest.length > 0 ? (
+        <div class="grid">
+          {latest.map((post) => (
+            <PostCard post={post} locale={locale} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">{ui.noPosts}</p>
+      )}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .VPHero {
+    padding: 80px 24px 64px;
+    text-align: center;
+  }
+
+  .VPHero .container {
+    max-width: 1152px;
+    margin: 0 auto;
+  }
+
+  .VPHero .name {
+    display: block;
+    font-family: var(--vp-font-family-serif);
+    font-size: clamp(42px, 7vw, 64px);
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    color: var(--vp-c-brand-1);
+  }
+
+  .VPHero .tagline {
+    max-width: 680px;
+    margin: 10px auto 0;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    color: var(--vp-c-text-2);
+  }
+
+  .VPHero .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .home-posts {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--vp-c-divider);
+  }
+
+  .section-head h2 {
+    font-size: 22px;
+    letter-spacing: 0.04em;
+  }
+
+  .more {
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+    white-space: nowrap;
+  }
+
+  .more:hover {
+    color: var(--vp-c-brand-1);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .empty {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--vp-c-text-3);
+  }
+
+  @media (max-width: 768px) {
+    .VPHero {
+      padding: 56px 20px 48px;
+    }
+
+    .home-posts {
+      padding: 0 20px 56px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

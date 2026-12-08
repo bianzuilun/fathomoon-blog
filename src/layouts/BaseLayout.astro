@@ -1,0 +1,59 @@
+---
+/**
+ * 根布局。所有页面共用。
+ * 结构对应官网 VitePress 的 Layout：VPNav + VPContent + VPFooter。
+ */
+import BaseHead from '../components/BaseHead.astro';
+import NavBar from '../components/NavBar.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { localeFromUrl } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  /** 页面主体不加 .container，由页面自己控制宽度 */
+  fullBleed?: boolean;
+}
+
+const { title, description, fullBleed = false, ...headProps } = Astro.props;
+const locale = localeFromUrl(Astro.url);
+---
+
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'} dir="ltr">
+  <head>
+    <BaseHead title={title} description={description} locale={locale} {...headProps} />
+  </head>
+  <body>
+    <a href="#VPContent" class="VPSkipLink visually-hidden">Skip to content</a>
+    <div class="Layout">
+      <NavBar />
+      <div class:list={['VPContent', { 'is-full': fullBleed }]} id="VPContent">
+        <slot />
+      </div>
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style>
+  .Layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .VPContent {
+    flex: 1;
+    width: 100%;
+  }
+</style>

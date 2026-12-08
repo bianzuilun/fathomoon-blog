@@ -1,0 +1,81 @@
+---
+/** 右侧目录。由 Astro 的 render() 产出的 headings 生成。 */
+import type { MarkdownHeading } from 'astro';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  headings: MarkdownHeading[];
+  locale: Locale;
+}
+
+const { headings, locale } = Astro.props;
+const ui = t(locale);
+// 只取 h2/h3，h1 是文章标题
+const items = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ depth: h.depth, slug: h.slug, text: h.text, href: '#' + h.slug }));
+---
+
+{items.length > 0 && (
+  <nav class="toc" aria-label={ui.toc}>
+    <p class="toc-title">{ui.toc}</p>
+    <ul>
+      {items.map((h) => (
+        <li class={'depth-' + h.depth}>
+          <a href={h.href}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .toc {
+    position: sticky;
+    top: calc(var(--vp-nav-height) + 32px);
+    max-height: calc(100vh - var(--vp-nav-height) - 64px);
+    overflow-y: auto;
+    padding-left: 16px;
+    border-left: 1px solid var(--vp-c-divider);
+    font-size: 13px;
+  }
+
+  .toc-title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vp-c-text-3);
+  }
+
+  .toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc li {
+    margin: 6px 0;
+    line-height: 1.5;
+  }
+
+  .toc li.depth-3 {
+    padding-left: 12px;
+  }
+
+  .toc a {
+    color: var(--vp-c-text-2);
+    transition: color 0.2s;
+  }
+
+  .toc a:hover {
+    color: var(--vp-c-brand-1);
+  }
+
+  @media (max-width: 1200px) {
+    .toc {
+      display: none;
+    }
+  }
+</style>

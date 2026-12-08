@@ -1,0 +1,102 @@
+/* ==========================================================================
+   设计变量 —— 取自官网 www.fathomoon.com 的 VitePress 主题
+   变量名保持与官网一致（--vp-* / --water-*），方便两边对照维护。
+   ========================================================================== */
+
+:root {
+  /* 官网水色品牌色 */
+  --water-deep: #0b4f7a;
+  --water-mid: #1a7aad;
+  --water-light: #5eb3d4;
+  --water-foam: #e8f6fb;
+  --water-mist: #f5fbfe;
+
+  /* 语义品牌色（官网把 brand 指向 indigo，这里改为水色系） */
+  --vp-c-brand-1: var(--water-deep);
+  --vp-c-brand-2: var(--water-mid);
+  --vp-c-brand-3: var(--water-light);
+  --vp-c-brand: var(--vp-c-brand-1);
+  --vp-c-brand-soft: rgba(26, 122, 173, 0.14);
+
+  /* 中性色 */
+  --vp-c-white: #ffffff;
+  --vp-c-black: #000000;
+  --vp-c-gray-1: #dddde3;
+  --vp-c-gray-2: #e4e4e9;
+  --vp-c-gray-3: #ebebef;
+  --vp-c-gray-soft: rgba(142, 150, 170, 0.14);
+
+  /* 背景 */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f6f6f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: rgba(255, 255, 255, 0.78);
+
+  /* 文字 */
+  --vp-c-text-1: #3c3c43;
+  --vp-c-text-2: #67676c;
+  --vp-c-text-3: #929295;
+
+  /* 边框与分隔线 */
+  --vp-c-border: #c2c2c4;
+  --vp-c-divider: #e2e2e3;
+
+  /* 字体 —— 与官网一致 */
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --vp-font-family-serif: 'Songti SC', 'Noto Serif SC', 'Songti TC', serif;
+  --vp-font-family-mono: ui-monospace, 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono',
+    'Courier New', monospace;
+
+  /* 排版 */
+  --vp-code-font-size: 0.875em;
+  --vp-code-line-height: 1.7;
+
+  /* 布局 —— 与官网一致 */
+  --vp-nav-height: 64px;
+  --vp-sidebar-width: 272px;
+  --vp-layout-max-width: 1440px;
+  --vp-content-max-width: 880px;
+
+  /* 圆角与阴影 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 10px 30px rgba(11, 79, 122, 0.06);
+  --shadow-card-hover: 0 14px 36px rgba(11, 79, 122, 0.12);
+}
+
+/* 暗色模式 —— 官网只有 6 个 .dark 块且未做完整适配，这里补一套完整的 */
+.dark {
+  --water-deep: #7cc4e4;
+  --water-mid: #5eb3d4;
+  --water-light: #3d9cc4;
+  --water-foam: #14222b;
+  --water-mist: #101a21;
+
+  --vp-c-brand-1: #7cc4e4;
+  --vp-c-brand-2: #5eb3d4;
+  --vp-c-brand-3: #3d9cc4;
+  --vp-c-brand-soft: rgba(94, 179, 212, 0.16);
+
+  --vp-c-gray-1: #2e2e32;
+  --vp-c-gray-2: #27272b;
+  --vp-c-gray-3: #202024;
+  --vp-c-gray-soft: rgba(142, 150, 170, 0.12);
+
+  --vp-c-bg: #1b1b1f;
+  --vp-c-bg-alt: #161618;
+  --vp-c-bg-elv: #202024;
+  --vp-c-bg-soft: rgba(27, 27, 31, 0.78);
+
+  --vp-c-text-1: rgba(255, 255, 255, 0.87);
+  --vp-c-text-2: rgba(235, 235, 245, 0.6);
+  --vp-c-text-3: rgba(235, 235, 245, 0.38);
+
+  --vp-c-border: #3c3c40;
+  --vp-c-divider: #2e2e32;
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.45);
+}

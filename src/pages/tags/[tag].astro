@@ -1,0 +1,111 @@
+---
+/** 标签详情页（中文）。 */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import TagList from '../../components/TagList.astro';
+import { t } from '../../i18n';
+import { getPosts, getTags } from '../../utils/posts';
+
+const locale = 'zh' as const;
+const ui = t(locale);
+
+export async function getStaticPaths() {
+  const tags = await getTags('zh');
+  const posts = await getPosts('zh');
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      allTags: tags,
+      posts: posts.filter((p) => p.data.tags.includes(tag)),
+    },
+  }));
+}
+
+const { tag, allTags, posts } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title={'标签：' + tag} description={'标签「' + tag + '」下的文章。'}>
+  <div class="list-page container">
+    <header class="page-head">
+      <h1>#{tag}</h1>
+      <p class="count">{posts.length} 篇</p>
+    </header>
+
+    <section class="tag-section">
+      <TagList tags={allTags} locale={locale} active={tag} />
+    </section>
+
+    <div class="grid">
+      {posts.map((post) => (
+        <PostCard post={post} locale={locale} />
+      ))}
+    </div>
+
+    <p class="back">
+      <a href={base + '/tags/'}>{ui.tags} →</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .list-page {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(28px, 4vw, 34px);
+    letter-spacing: 0.02em;
+  }
+
+  .count {
+    margin: 0;
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+  }
+
+  .tag-section {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .back {
+    margin-top: 40px;
+    font-size: 14px;
+  }
+
+  .back a {
+    color: var(--vp-c-text-3);
+  }
+
+  .back a:hover {
+    color: var(--vp-c-brand-1);
+  }
+
+  @media (max-width: 768px) {
+    .list-page {
+      padding: 32px 20px 56px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

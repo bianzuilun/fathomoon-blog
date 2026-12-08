@@ -1,0 +1,74 @@
+---
+/** 标签胶囊列表。 */
+import { localePath, type Locale } from '../i18n';
+
+interface Props {
+  tags: { tag: string; count: number }[];
+  locale: Locale;
+  /** 当前高亮的标签 */
+  active?: string;
+}
+
+const { tags, locale, active } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const items = tags.map((item) => ({
+  ...item,
+  href: base + localePath(locale, '/tags/' + encodeURIComponent(item.tag) + '/').replace(/\/+/g, '/'),
+}));
+---
+
+<ul class="tag-list">
+  {items.map((item) => (
+    <li>
+      <a class:list={['tag', { active: active === item.tag }]} href={item.href}>
+        <span class="name">{item.tag}</span>
+        <span class="count">{item.count}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid rgba(26, 122, 173, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+    color: var(--vp-c-text-2);
+    transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+  }
+
+  .dark .tag {
+    background: rgba(32, 32, 36, 0.72);
+  }
+
+  .tag:hover {
+    color: var(--vp-c-brand-1);
+    border-color: var(--vp-c-brand-2);
+  }
+
+  .tag.active {
+    color: var(--vp-c-white);
+    background: var(--vp-c-brand-1);
+    border-color: var(--vp-c-brand-1);
+  }
+
+  .count {
+    font-size: 11px;
+    opacity: 0.7;
+  }
+</style>

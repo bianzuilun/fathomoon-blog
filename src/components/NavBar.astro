@@ -1,0 +1,355 @@
+---
+/**
+ * 页眉。结构复刻官网 VitePress 的 VPNav：
+ * 左侧 logo + 站名，中间导航，右侧语言切换与主题切换。
+ */
+import { SITE, NAV, MAIN_SITE_NAV } from '../consts';
+import { localeFromUrl, localePath, t } from '../i18n';
+
+const locale = localeFromUrl(Astro.url);
+const ui = t(locale);
+const isZh = locale === 'zh';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = base + (isZh ? '/' : '/en/');
+
+/** 当前路径（去掉 base），用于高亮 */
+const current = Astro.url.pathname.replace(base, '') || '/';
+
+/** 语言切换目标：把当前路径换到另一种语言 */
+const segs = current.split('/').filter(Boolean);
+if (segs[0] === 'zh' || segs[0] === 'en') segs.shift();
+const neutral = '/' + segs.join('/') + (segs.length ? '/' : '');
+const otherLocale = isZh ? 'en' : 'zh';
+const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${neutral}`).replace(/\/+/g, '/');
+---
+
+<header class="VPNav">
+  <div class="VPNavBar">
+    <div class="wrapper">
+      <div class="container">
+        <div class="title">
+          <a class="title" href={home}>
+            <img class="VPImage logo" src={base + '/logo.svg'} alt="" width="24" height="24" />
+            <span>{isZh ? '渊水知月' : 'Fathomoon'}</span>
+            <span class="blog-badge">{isZh ? '博客' : 'Blog'}</span>
+          </a>
+        </div>
+
+        <div class="content">
+          <div class="content-body">
+            <nav aria-label="Main Navigation" class="VPNavBarMenu menu">
+              {NAV.map((item) => {
+                const href = base + localePath(locale, item.href).replace(/\/+/g, '/');
+                const active =
+                  item.href === '/'
+                    ? current === '/' || current === '/en/'
+                    : current.startsWith(localePath(locale, item.href));
+                return (
+                  <a class:list={['VPLink link VPNavBarMenuLink', { active }]} href={href}>
+                    <span>{isZh ? item.label : item.labelEn}</span>
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div class="VPNavBarExtra">
+              {MAIN_SITE_NAV.map((item) => (
+                <a
+                  class="VPLink link extra-link"
+                  href={item.href}
+                  rel="noopener"
+                >
+                  <span>{isZh ? item.label : item.labelEn}</span>
+                </a>
+              ))}
+
+              <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="切换主题"
+                title="切换明暗主题"
+              >
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </button>
+
+              <div class="lang-toggle" aria-label="Language">
+                <span class="lang-toggle__thumb" aria-hidden="true"></span>
+                <a
+                  class:list={['lang-toggle__opt', { active: isZh }]}
+                  href={base + neutral}
+                  hreflang="zh-CN"
+                >
+                  中文
+                </a>
+                <a
+                  class:list={['lang-toggle__opt', { active: !isZh }]}
+                  href={base + '/en' + neutral}
+                  hreflang="en"
+                >
+                  EN
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"><div class="divider-line"></div></div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  btn?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const isDark = root.classList.toggle('dark');
+    root.dataset.theme = isDark ? 'dark' : 'light';
+    try {
+      localStorage.setItem('fathomoon-theme', isDark ? 'dark' : 'light');
+    } catch {}
+  });
+</script>
+
+<style>
+  .VPNav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--vp-c-bg-soft);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+  }
+
+  .VPNavBar .wrapper {
+    padding: 0 24px;
+  }
+
+  .VPNavBar .container {
+    display: flex;
+    align-items: center;
+    height: var(--vp-nav-height);
+    max-width: var(--vp-layout-max-width);
+    margin: 0 auto;
+  }
+
+  .VPNavBar .title {
+    flex-shrink: 0;
+    margin-right: 32px;
+  }
+
+  .VPNavBar .title a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+    letter-spacing: 0.02em;
+  }
+
+  .VPNavBar .title a:hover {
+    color: var(--vp-c-text-1);
+  }
+
+  .VPImage.logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .blog-badge {
+    padding: 2px 8px;
+    border: 1px solid rgba(26, 122, 173, 0.22);
+    border-radius: 999px;
+    background: rgba(26, 122, 173, 0.08);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vp-c-brand-1);
+    letter-spacing: 0;
+  }
+
+  .VPNavBar .content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .VPNavBar .content-body {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .VPNavBarMenu {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    gap: 4px;
+  }
+
+  .VPNavBarMenuLink {
+    padding: 0 12px;
+    line-height: 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vp-c-text-2);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    transition: color 0.25s, background-color 0.25s;
+  }
+
+  .VPNavBarMenuLink:hover {
+    color: var(--vp-c-brand-1);
+    background: var(--vp-c-brand-soft);
+  }
+
+  .VPNavBarMenuLink.active {
+    color: var(--vp-c-brand-1);
+    font-weight: 600;
+  }
+
+  .VPNavBarExtra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .extra-link {
+    padding: 0 10px;
+    line-height: 32px;
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+    white-space: nowrap;
+  }
+
+  .extra-link:hover {
+    color: var(--vp-c-brand-1);
+  }
+
+  /* 主题切换按钮 */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid rgba(26, 122, 173, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--vp-c-text-2);
+    cursor: pointer;
+    transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+  }
+
+  .dark .theme-toggle {
+    background: rgba(32, 32, 36, 0.72);
+  }
+
+  .theme-toggle:hover {
+    color: var(--vp-c-brand-1);
+    border-color: var(--vp-c-brand-2);
+  }
+
+  .theme-toggle .icon-moon {
+    display: none;
+  }
+
+  .dark .theme-toggle .icon-sun {
+    display: none;
+  }
+
+  .dark .theme-toggle .icon-moon {
+    display: block;
+  }
+
+  /* 语言切换 —— 复刻官网的胶囊滑块 */
+  .lang-toggle {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 3px;
+    min-width: 108px;
+    height: 32px;
+    border: 1px solid rgba(26, 122, 173, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    box-sizing: border-box;
+  }
+
+  .dark .lang-toggle {
+    background: rgba(32, 32, 36, 0.72);
+  }
+
+  .lang-toggle__thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: 999px;
+    background: rgba(26, 122, 173, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(26, 122, 173, 0.08);
+    transition: transform 0.22s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .lang-toggle__opt {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vp-c-text-3);
+    text-align: center;
+  }
+
+  .lang-toggle__opt.active {
+    color: var(--vp-c-brand-1);
+    font-weight: 600;
+  }
+
+  /* 让滑块跟着当前语言走 */
+  .lang-toggle:has(.lang-toggle__opt:last-child.active) .lang-toggle__thumb {
+    transform: translate(100%);
+  }
+
+  .divider {
+    height: 1px;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: var(--vp-c-divider);
+  }
+
+  @media (max-width: 768px) {
+    .VPNavBar .wrapper {
+      padding: 0 16px;
+    }
+
+    .VPNavBar .title {
+      margin-right: 16px;
+    }
+
+    .VPNavBarMenu {
+      display: none;
+    }
+
+    .extra-link {
+      display: none;
+    }
+  }
+</style>

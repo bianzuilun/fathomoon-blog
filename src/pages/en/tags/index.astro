@@ -1,0 +1,64 @@
+---
+/** 英文标签聚合页。 */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TagList from '../../../components/TagList.astro';
+import { t } from '../../../i18n';
+import { getTags } from '../../../utils/posts';
+
+const locale = 'en' as const;
+const ui = t(locale);
+const tags = await getTags(locale);
+---
+
+<BaseLayout title={ui.tags} description="Browse Fathomoon blog posts by tag.">
+  <div class="tags-page container">
+    <header class="page-head">
+      <h1>{ui.tags}</h1>
+      <p class="count">{tags.length} tags</p>
+    </header>
+
+    {tags.length > 0 ? (
+      <TagList tags={tags} locale={locale} />
+    ) : (
+      <p class="empty">{ui.noPosts}</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .tags-page {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .page-head h1 {
+    font-size: clamp(28px, 4vw, 34px);
+    letter-spacing: 0.02em;
+  }
+
+  .count {
+    margin: 0;
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+  }
+
+  .empty {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--vp-c-text-3);
+  }
+
+  @media (max-width: 768px) {
+    .tags-page {
+      padding: 32px 20px 56px;
+    }
+  }
+</style>
