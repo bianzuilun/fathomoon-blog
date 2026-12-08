@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   /* 官网水色品牌色 */
   --water-deep: #0b4f7a;
   --water-mid: #1a7aad;
@@ -31,6 +33,11 @@
   --vp-c-bg-alt: #f6f6f7;
   --vp-c-bg-elv: #ffffff;
   --vp-c-bg-soft: rgba(255, 255, 255, 0.78);
+
+  /* 半透明表面：凡是「浮在内容上」的小控件（按钮、胶囊、标签）都用这两个。
+     组件里不要写死 rgba(255,255,255,...)，否则暗色模式会露出浅色块。 */
+  --vp-c-surface: rgba(255, 255, 255, 0.72);
+  --vp-c-surface-2: rgba(255, 255, 255, 0.6);
 
   /* 文字 */
   --vp-c-text-1: #3c3c43;
@@ -69,6 +76,8 @@
 
 /* 暗色模式 —— 官网只有 6 个 .dark 块且未做完整适配，这里补一套完整的 */
 .dark {
+  color-scheme: dark;
+
   --water-deep: #7cc4e4;
   --water-mid: #5eb3d4;
   --water-light: #3d9cc4;
@@ -89,6 +98,9 @@
   --vp-c-bg-alt: #161618;
   --vp-c-bg-elv: #202024;
   --vp-c-bg-soft: rgba(27, 27, 31, 0.78);
+
+  --vp-c-surface: rgba(32, 32, 36, 0.72);
+  --vp-c-surface-2: rgba(32, 32, 36, 0.6);
 
   --vp-c-text-1: rgba(255, 255, 255, 0.87);
   --vp-c-text-2: rgba(235, 235, 245, 0.6);

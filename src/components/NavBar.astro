@@ -243,14 +243,10 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
     padding: 0;
     border: 1px solid rgba(26, 122, 173, 0.22);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--vp-c-surface);
     color: var(--vp-c-text-2);
     cursor: pointer;
     transition: color 0.25s, border-color 0.25s, background-color 0.25s;
-  }
-
-  .dark .theme-toggle {
-    background: rgba(32, 32, 36, 0.72);
   }
 
   .theme-toggle:hover {
@@ -260,14 +256,6 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
 
   .theme-toggle .icon-moon {
     display: none;
-  }
-
-  .dark .theme-toggle .icon-sun {
-    display: none;
-  }
-
-  .dark .theme-toggle .icon-moon {
-    display: block;
   }
 
   /* 语言切换 —— 复刻官网的胶囊滑块 */
@@ -281,12 +269,8 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
     height: 32px;
     border: 1px solid rgba(26, 122, 173, 0.22);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--vp-c-surface);
     box-sizing: border-box;
-  }
-
-  .dark .lang-toggle {
-    background: rgba(32, 32, 36, 0.72);
   }
 
   .lang-toggle__thumb {

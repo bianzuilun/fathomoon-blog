@@ -46,14 +46,10 @@ const items = tags.map((item) => ({
     padding: 4px 12px;
     border: 1px solid rgba(26, 122, 173, 0.22);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
+    background: var(--vp-c-surface);
     font-size: 13px;
     color: var(--vp-c-text-2);
     transition: color 0.25s, border-color 0.25s, background-color 0.25s;
-  }
-
-  .dark .tag {
-    background: rgba(32, 32, 36, 0.72);
   }
 
   .tag:hover {

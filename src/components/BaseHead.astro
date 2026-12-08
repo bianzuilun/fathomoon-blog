@@ -106,6 +106,8 @@ const allJsonLd = [...defaultJsonLd, ...extra];
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
+{/* 告诉浏览器本站点同时支持明暗两套配色，避免系统强制深色覆盖自定义主题 */}
+<meta name="color-scheme" content="light dark" />
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
