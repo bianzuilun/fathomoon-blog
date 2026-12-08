@@ -93,6 +93,20 @@ Astro 中任选其一：
 
 > 经验法则：**任何以 `.dark` 开头的选择器都不应该出现在组件 `<style>` 里。**
 
+还有一个更隐蔽的优先级坑：组件作用域样式里的 `.theme-toggle .icon-moon { display: none }` 会编译成 `.theme-toggle[data-astro-cid] .icon-moon[data-astro-cid]`，优先级是 **0,4,0**；而全局的 `.dark .theme-toggle .icon-moon` 只有 **0,3,0**。结果暗色下太阳被全局规则隐藏、月亮又被组件规则隐藏，按钮变成空的。
+
+正确做法是把「默认显隐」也放到全局样式里，并且不要在组件里写同属性的默认值：
+
+```css
+/* 全局：默认太阳 */
+.theme-toggle .icon-sun { display: block; }
+.theme-toggle .icon-moon { display: none; }
+
+/* 全局：暗色下月亮 */
+.dark .theme-toggle .icon-sun { display: none; }
+.dark .theme-toggle .icon-moon { display: block; }
+```
+
 ---
 
 ## 3. 根因二：写死浅色值

@@ -315,9 +315,7 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
     border-color: var(--vp-c-brand-2);
   }
 
-  .theme-toggle .icon-moon {
-    display: none;
-  }
+  /* 图标显隐放在全局样式里，避免作用域选择器优先级压过 .dark 覆盖 */
 
   /* 语言切换 —— 复刻官网的胶囊滑块 */
   .lang-toggle {
