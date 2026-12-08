@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchView from '../components/SearchView.astro';
+import { t } from '../i18n';
+
+const ui = t('zh');
+---
+
+<BaseLayout title={ui.search} description="搜索博客文章">
+  <SearchView locale="zh" />
+</BaseLayout>

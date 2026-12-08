@@ -63,6 +63,27 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
                 </a>
               ))}
 
+              <form
+                class="nav-search"
+                role="search"
+                action={base + (isZh ? '/search/' : '/en/search/')}
+                method="get"
+              >
+                <input
+                  type="search"
+                  name="q"
+                  aria-label={ui.search}
+                  placeholder={ui.searchPlaceholder}
+                  autocomplete="off"
+                />
+                <button type="submit" aria-label={ui.search} title={ui.search}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                </button>
+              </form>
+
               <button
                 type="button"
                 class="theme-toggle"
@@ -233,6 +254,46 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
     color: var(--vp-c-brand-1);
   }
 
+  .nav-search {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(26, 122, 173, 0.22);
+    border-radius: 999px;
+    background: var(--vp-c-surface);
+    overflow: hidden;
+  }
+
+  .nav-search input {
+    width: 128px;
+    padding: 0 0 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--vp-c-text-1);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .nav-search input::placeholder {
+    color: var(--vp-c-text-3);
+  }
+
+  .nav-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--vp-c-text-2);
+    cursor: pointer;
+  }
+
+  .nav-search button:hover {
+    color: var(--vp-c-brand-1);
+  }
+
   /* 主题切换按钮 */
   .theme-toggle {
     display: inline-flex;
@@ -334,6 +395,10 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
 
     .extra-link {
       display: none;
+    }
+
+    .nav-search input {
+      width: 88px;
     }
   }
 </style>

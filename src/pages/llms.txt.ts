@@ -30,6 +30,8 @@ export async function GET(context: APIContext) {
     '- [关于](' + toAbs('/about/') + '): 博客与公司信息',
     '- [全部文章](' + toAbs('/posts/') + '): 文章列表',
     '- [标签](' + toAbs('/tags/') + '): 按标签浏览',
+    '- [站内搜索](' + toAbs('/search/') + '): 按关键词查找文章，支持 ?q= 查询参数',
+    '- [搜索索引 JSON](' + toAbs('/search-index.json') + '): 含标题、摘要、标签与正文纯文本，供 Agent 直接过滤',
     '',
     '## 中文文章',
     '',

@@ -1,0 +1,237 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+---
+
+<div class="search-view">
+  <form class="search-form" id="search-form" role="search">
+    <input
+      id="search-input"
+      type="search"
+      name="q"
+      autocomplete="off"
+      placeholder={ui.searchPlaceholder}
+      aria-label={ui.search}
+    />
+    <button type="submit">{ui.search}</button>
+  </form>
+
+  <p class="search-status" id="search-status" aria-live="polite">{ui.searchHint}</p>
+  <ul class="search-results" id="search-results"></ul>
+
+  <noscript>
+    <p class="search-status">JavaScript is required for search. You can read the raw index at <a href="/search-index.json">/search-index.json</a>.</p>
+  </noscript>
+</div>
+
+<script>
+  interface SearchItem {
+    title: string;
+    description: string;
+    tags: string[];
+    pubDate: string;
+    locale: 'zh' | 'en';
+    url: string;
+    content: string;
+  }
+
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const locale: 'zh' | 'en' = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+  const labels =
+    locale === 'zh'
+      ? { results: '条结果', none: '没有找到匹配的文章', hint: '输入关键词，按回车搜索', failed: '搜索索引加载失败' }
+      : { results: 'results', none: 'No matching posts found', hint: 'Type keywords and press Enter', failed: 'Failed to load search index' };
+
+  const form = document.getElementById('search-form') as HTMLFormElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const status = document.getElementById('search-status') as HTMLParagraphElement;
+  const list = document.getElementById('search-results') as HTMLUListElement;
+
+  let items: SearchItem[] = [];
+
+  function score(item: SearchItem, terms: string[]): number {
+    const title = item.title.toLowerCase();
+    const description = item.description.toLowerCase();
+    const tags = item.tags.join(' ').toLowerCase();
+    const content = item.content.toLowerCase();
+    let total = 0;
+    for (const term of terms) {
+      const inTitle = title.includes(term);
+      const inTags = tags.includes(term);
+      const inDescription = description.includes(term);
+      const inContent = content.includes(term);
+      if (!inTitle && !inTags && !inDescription && !inContent) return 0;
+      total += (inTitle ? 8 : 0) + (inTags ? 4 : 0) + (inDescription ? 3 : 0) + (inContent ? 1 : 0);
+    }
+    return total;
+  }
+
+  function addText(parent: HTMLElement, tag: string, className: string, text: string) {
+    const el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+  }
+
+  function render() {
+    const query = input.value.trim();
+    list.replaceChildren();
+
+    if (!query) {
+      status.textContent = labels.hint;
+      return;
+    }
+
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const results = items
+      .map((item) => ({ item, points: score(item, terms) }))
+      .filter((entry) => entry.points > 0)
+      .sort((a, b) => b.points - a.points)
+      .slice(0, 30);
+
+    status.textContent = results.length ? `${results.length} ${labels.results}` : labels.none;
+
+    for (const { item } of results) {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'search-result-link';
+      link.href = base + item.url;
+      addText(link, 'span', 'search-result-title', item.title);
+      addText(link, 'span', 'search-result-desc', item.description);
+      const meta = document.createElement('span');
+      meta.className = 'search-result-meta';
+      meta.textContent = [item.pubDate, ...item.tags].join(' · ');
+      link.appendChild(meta);
+      li.appendChild(link);
+      list.appendChild(li);
+    }
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const query = input.value.trim();
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    window.history.pushState({}, '', url);
+    render();
+  });
+
+  window.addEventListener('popstate', () => {
+    input.value = new URLSearchParams(window.location.search).get('q') ?? '';
+    render();
+  });
+
+  fetch(`${base}/search-index.json`)
+    .then((response) => {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json() as Promise<SearchItem[]>;
+    })
+    .then((data) => {
+      items = data;
+      input.value = new URLSearchParams(window.location.search).get('q') ?? '';
+      render();
+    })
+    .catch(() => {
+      status.textContent = labels.failed;
+    });
+</script>
+
+<style>
+  .search-view {
+    max-width: var(--vp-content-max-width);
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: var(--radius-sm);
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    font: inherit;
+    outline: none;
+  }
+
+  .search-form input:focus {
+    border-color: var(--vp-c-brand-2);
+  }
+
+  .search-form button {
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--vp-c-brand-1);
+    color: var(--vp-c-white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .search-status {
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: var(--vp-c-text-3);
+  }
+
+  .search-results {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .search-result-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: var(--radius-md);
+    background: var(--vp-c-bg-alt);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .search-result-link:hover {
+    border-color: var(--vp-c-brand-2);
+    transform: translateY(-1px);
+  }
+
+  .search-result-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--vp-c-brand-1);
+  }
+
+  .search-result-desc {
+    font-size: 14px;
+    color: var(--vp-c-text-2);
+  }
+
+  .search-result-meta {
+    font-size: 12px;
+    color: var(--vp-c-text-3);
+  }
+
+  @media (max-width: 768px) {
+    .search-view {
+      padding: 32px 20px 56px;
+    }
+  }
+</style>

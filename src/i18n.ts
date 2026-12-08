@@ -64,6 +64,11 @@ export const UI = {
     home: '首页',
     rss: 'RSS 订阅',
     words: '字',
+    search: '搜索',
+    searchPlaceholder: '搜索文章…',
+    searchResults: '条结果',
+    noResults: '没有找到匹配的文章',
+    searchHint: '输入关键词，按回车搜索',
   },
   en: {
     posts: 'Posts',
@@ -84,6 +89,11 @@ export const UI = {
     home: 'Home',
     rss: 'RSS feed',
     words: 'words',
+    search: 'Search',
+    searchPlaceholder: 'Search posts…',
+    searchResults: 'results',
+    noResults: 'No matching posts found',
+    searchHint: 'Type keywords and press Enter',
   },
 } as const;
 
