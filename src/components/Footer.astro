@@ -17,29 +17,33 @@ const rssHref = base + (isZh ? '/rss.xml' : '/en/rss.xml');
 
 <footer class="VPFooter">
   <div class="container">
-    <div class="footer-links">
-      <a href={SITE.mainSite} rel="noopener">{isZh ? '官网' : 'Official site'}</a>
-      <span class="sep">·</span>
-      <a href={rssHref}>{ui.rss}</a>
-      <span class="sep">·</span>
-      <a href={base + '/sitemap-index.xml'}>Sitemap</a>
+    <div class="footer-top">
+      <div class="footer-left">
+        <div class="footer-links">
+          <a href={SITE.mainSite} rel="noopener">{isZh ? '官网' : 'Official site'}</a>
+          <span class="sep">·</span>
+          <a href={rssHref}>{ui.rss}</a>
+          <span class="sep">·</span>
+          <a href={base + '/sitemap-index.xml'}>Sitemap</a>
+        </div>
+
+        <p class="copyright">
+          © {yearRange} {isZh ? SITE.legalName : SITE.legalNameEn}
+        </p>
+      </div>
+
+      <p class="license">
+        {isZh ? '文章内容采用' : 'Article content licensed under'}{' '}
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener noreferrer" target="_blank">
+          CC BY-NC 4.0
+        </a>
+        <span class="sep"> · </span>
+        {isZh ? '站点代码采用' : 'Site code licensed under'}{' '}
+        <a href="https://github.com/bianzuilun/fathomoon-blog/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">
+          Apache-2.0
+        </a>
+      </p>
     </div>
-
-    <p class="copyright">
-      © {yearRange} {isZh ? SITE.legalName : SITE.legalNameEn}
-    </p>
-
-    <p class="license">
-      {isZh ? '文章内容采用' : 'Article content licensed under'}{' '}
-      <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener noreferrer" target="_blank">
-        CC BY-NC 4.0
-      </a>
-      <span class="sep"> · </span>
-      {isZh ? '站点代码采用' : 'Site code licensed under'}{' '}
-      <a href="https://github.com/bianzuilun/fathomoon-blog/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">
-        Apache-2.0
-      </a>
-    </p>
 
     {(SITE.icp || SITE.police) && (
       <p class="filing">
@@ -67,13 +71,26 @@ const rssHref = base + (isZh ? '/rss.xml' : '/en/rss.xml');
     text-align: center;
   }
 
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-bottom: 12px;
+  }
+
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .footer-links {
     display: flex;
     align-items: center;
-    justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
     font-size: 13px;
   }
 
@@ -92,19 +109,20 @@ const rssHref = base + (isZh ? '/rss.xml' : '/en/rss.xml');
   .copyright {
     margin: 0;
     font-size: 13px;
+    text-align: left;
     color: var(--vp-c-text-3);
     line-height: 1.8;
   }
 
   .license {
-    margin: 4px 0 0;
+    margin: 0;
     font-size: 12px;
-    color: var(--vp-c-text-3);
+    color: var(--vp-c-text-2);
     line-height: 1.8;
   }
 
   .license a {
-    color: var(--vp-c-text-3);
+    color: var(--vp-c-text-2);
   }
 
   .license a:hover {

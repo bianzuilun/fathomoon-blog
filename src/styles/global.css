@@ -142,12 +142,17 @@ pre {
 }
 
 .VPButton.brand {
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--vp-button-brand-bg);
   color: var(--vp-c-white);
 }
 
 .VPButton.brand:hover {
-  background-color: var(--vp-c-brand-2);
+  background-color: var(--vp-button-brand-hover-bg);
+  color: var(--vp-c-white);
+}
+
+.VPButton.brand:active {
+  background-color: var(--vp-button-brand-active-bg);
   color: var(--vp-c-white);
 }
 

@@ -20,6 +20,14 @@
   --vp-c-brand: var(--vp-c-brand-1);
   --vp-c-brand-soft: rgba(26, 122, 173, 0.14);
 
+  /* 主按钮 —— 与官网 custom.css 完全一致 */
+  --vp-button-brand-bg: #3aa0c8;
+  --vp-button-brand-hover-bg: #2b8fb8;
+  --vp-button-brand-active-bg: #1f7fa6;
+
+  /* 首页大标题渐变 —— 与官网 custom.css 一致 */
+  --vp-home-hero-name-background: linear-gradient(120deg, #0b4f7a 0%, #1a7aad 45%, #5eb3d4 100%);
+
   /* 中性色 */
   --vp-c-white: #ffffff;
   --vp-c-black: #000000;
@@ -88,6 +96,12 @@
   --vp-c-brand-2: #5eb3d4;
   --vp-c-brand-3: #3d9cc4;
   --vp-c-brand-soft: rgba(94, 179, 212, 0.16);
+
+  --vp-button-brand-bg: #3aa0c8;
+  --vp-button-brand-hover-bg: #2b8fb8;
+  --vp-button-brand-active-bg: #1f7fa6;
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #7cc4e4 0%, #5eb3d4 50%, #3d9cc4 100%);
 
   --vp-c-gray-1: #2e2e32;
   --vp-c-gray-2: #27272b;

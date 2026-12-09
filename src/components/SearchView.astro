@@ -176,11 +176,19 @@ const ui = t(locale);
     padding: 0 22px;
     border: 0;
     border-radius: 999px;
-    background: var(--vp-c-brand-1);
+    background: var(--vp-button-brand-bg);
     color: var(--vp-c-white);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
+  }
+
+  .search-form button:hover {
+    background: var(--vp-button-brand-hover-bg);
+  }
+
+  .search-form button:active {
+    background: var(--vp-button-brand-active-bg);
   }
 
   .search-status {
