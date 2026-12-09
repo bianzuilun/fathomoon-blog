@@ -1,13 +1,13 @@
 ---
 title: Vibe Coding 验收笔记：Mac 上的 OCR 按钮会下载什么
 description: 从一个会下错安装器的按钮说起，记录 PDF、浏览器和剪贴板工具的实际验收，以及一次 PDF 拆分的内存测量。
-pubDate: 2026-12-10
+pubDate: "2026-12-10T04:41:14+08:00"
 tags:
   - Vibe Coding
   - 测试
   - 应用发行
   - 工程实践
-draft: true
+draft: false
 lang: zh
 ---
 
@@ -17,7 +17,7 @@ lang: zh
 
 同一个工具还有个打包问题：冻结后把配置写在可执行文件旁。Mac 版改用用户的 Application Support，环境变量覆盖保留，其他平台不动。
 
-PDF 合并的测试从页面上点「开始」，等后台任务完成，再打开输出查页数和输入顺序。之后用自包含的 Mac 开发包分别验证命令行和 GUI 启动。两组结果分开记。开发包用的是 ad-hoc 签名，Android 那边产出的是未签名 AAB，不能拿来当作已经可上传的包。
+PDF 合并的测试从页面上点「开始」，等后台任务完成，再打开输出查页数和输入顺序。之后用自包含的 Mac 开发包分别验证命令行和 GUI 启动。两组结果分开记。开发包用的是 ad-hoc 签名，Android 那边产出的是未签名 AAB，不能拿来当作已经可上传的包。Mac 版若要直接分发，可参照 [Apple 的签名与公证说明](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution/)。
 
 ## 先读政策，再决定要不要同意
 

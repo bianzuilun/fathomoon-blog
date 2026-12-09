@@ -1,13 +1,13 @@
 ---
 title: "A Windows Installer in a Mac App: Vibe Coding Test Notes"
 description: Release checks for a PDF tool, a browser and a clipboard app, plus a measured change in memory use when splitting a 48-page PDF.
-pubDate: 2026-12-10
+pubDate: "2026-12-10T04:41:14+08:00"
 tags:
   - Vibe Coding
   - Testing
   - App Releases
   - Engineering
-draft: true
+draft: false
 lang: en
 ---
 
@@ -17,7 +17,7 @@ The PDF tool opened on macOS. On the OCR page, the one-click install button poin
 
 The same tool tried to save settings beside its executable once packaged. On macOS it now writes to the user's Application Support directory. The explicit environment override still works, and the other platforms keep their old paths.
 
-The merge test clicks Start, waits for the background task, then reopens the output to check the page count and order. A separate test checked CLI and GUI startup in a self-contained Mac development bundle. That bundle was ad-hoc signed; the Android build produced an unsigned AAB. Neither was ready to upload.
+The merge test clicks Start, waits for the background task, then reopens the output to check the page count and order. A separate test checked CLI and GUI startup in a self-contained Mac development bundle. That bundle was ad-hoc signed; the Android build produced an unsigned AAB. Neither was ready to upload. For direct Mac distribution, see [Apple’s signing and notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution/).
 
 ## Let people read the policy first
 
