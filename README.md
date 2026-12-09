@@ -166,6 +166,15 @@ PUBLIC_SITE_URL=https://www.fathomoon.com PUBLIC_BASE_PATH=/blog npm run build
 - [ ] 备案下来后填 `consts.ts` 的 `icp` / `police`
 - [ ] 接入统计（注意 `/llms.txt` 之外不要拦 AI 爬虫）
 
+## 许可
+
+本仓库把代码和内容分开授权：
+
+- **源代码**：[Apache License 2.0](LICENSE)。Except as otherwise noted, the source code in this repository is licensed under the Apache License, Version 2.0.
+- **文章内容**（`src/content/posts/` 下的文章、配图与文字）：[CC BY-NC 4.0](LICENSE-CONTENT)，即署名-非商业性使用 4.0 国际。转载需署名并保留原文链接，不得用于商业目的。
+
+版权归厦门渊水知月信息科技有限公司所有。公开仓库仅表示源码可见，不代表放弃版权。
+
 ## 参考
 
 - [Astro 文档](https://docs.astro.build/)
