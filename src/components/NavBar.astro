@@ -100,6 +100,7 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
                 </svg>
               </button>
 
+              <button type="button" class="script-toggle" data-script-toggle hidden>繁</button>
               <div class="lang-toggle" aria-label="Language">
                 <span class="lang-toggle__thumb" aria-hidden="true"></span>
                 <a
@@ -127,6 +128,10 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
 </header>
 
 <script>
+  import { mountScriptToggle } from '../scripts/script-toggle'
+  const scriptButton = document.querySelector('[data-script-toggle]')
+  if (scriptButton) mountScriptToggle(scriptButton, 'fathomoon-blog-script')
+
   const btn = document.getElementById('theme-toggle');
   btn?.addEventListener('click', () => {
     const root = document.documentElement;
@@ -139,6 +144,22 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
 </script>
 
 <style>
+.script-toggle {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  margin-left: 8px;
+  border: 1px solid rgba(94, 179, 212, .45);
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.script-toggle[hidden] { display: none !important; }
+.script-toggle:focus-visible { outline: 2px solid #1a7aad; outline-offset: 3px; }
+
   .VPNav {
     position: sticky;
     top: 0;
@@ -398,5 +419,13 @@ const switchHref = base + (otherLocale === 'zh' ? neutral : `/${otherLocale}${ne
     .nav-search input {
       width: 88px;
     }
+  }
+  @media (max-width: 640px) {
+    .blog-badge, .nav-search input { display: none; }
+    .VPNavBar .title { margin-right: 4px; }
+    .VPNavBar .title a { margin-right: 0; font-size: 14px; gap: 6px; }
+    .VPNavBar .wrapper { padding: 0 12px; }
+    .VPNavBarExtra { gap: 4px; }
+    .script-toggle { margin-left: 0; }
   }
 </style>

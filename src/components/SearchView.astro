@@ -31,6 +31,7 @@ const ui = t(locale);
 </div>
 
 <script>
+  import { simplifyQuery } from "../scripts/script-toggle";
   interface SearchItem {
     title: string;
     description: string;
@@ -56,10 +57,10 @@ const ui = t(locale);
   let items: SearchItem[] = [];
 
   function score(item: SearchItem, terms: string[]): number {
-    const title = item.title.toLowerCase();
-    const description = item.description.toLowerCase();
-    const tags = item.tags.join(' ').toLowerCase();
-    const content = item.content.toLowerCase();
+    const title = simplifyQuery(item.title).toLowerCase();
+    const description = simplifyQuery(item.description).toLowerCase();
+    const tags = simplifyQuery(item.tags.join(' ')).toLowerCase();
+    const content = simplifyQuery(item.content).toLowerCase();
     let total = 0;
     for (const term of terms) {
       const inTitle = title.includes(term);
@@ -88,7 +89,7 @@ const ui = t(locale);
       return;
     }
 
-    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = simplifyQuery(query).toLowerCase().split(/\s+/).filter(Boolean);
     const results = items
       .map((item) => ({ item, points: score(item, terms) }))
       .filter((entry) => entry.points > 0)
